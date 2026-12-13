@@ -1,0 +1,3 @@
+[build]
+  command = "python3 build_languages.py"
+  publish = "public"

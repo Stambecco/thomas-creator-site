@@ -1,0 +1,51 @@
+.locale{position:relative;flex:none;margin-left:12px;font:600 14px/1.35 system-ui;color:#eee}
+.locale summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;cursor:pointer;border:1px solid #ffffff36;border-radius:22px}
+.locale summary::-webkit-details-marker{display:none}
+.locale svg{width:17px;height:17px;color:#68ebff}
+.locale nav{position:absolute;right:0;top:calc(100% + 6px);min-width:184px;padding:5px;border:1px solid #ffffff30;border-radius:16px;background:#0d141a;box-shadow:0 12px 36px #000b;max-height:calc(100dvh - 82px);overflow:auto;z-index:80}
+.locale nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px}
+.locale a:hover,.locale a:focus-visible{background:#20323a}
+.locale a[aria-current]{color:#68ebff}
+.locale a[aria-current]::after{content:"✓";margin-left:auto}
+.locale summary:focus-visible{outline:2px solid #68ebff}
+#suggestion{display:flex;align-items:center;justify-content:center;gap:12px;font:600 14px system-ui;color:#68ebff;background:#0c1e26}
+#suggestion a{padding:10px 0}
+#suggestion button{width:44px;height:44px;font-size:20px}
+#suggestion[hidden]{display:none}
+#privacy-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+#privacy-nav>a{color:#68ebff}
+body>header>div:first-child{gap:8px}
+body>header>div:first-child>a{margin-right:auto;line-height:1.15}
+#mobileToggle{flex-shrink:0;min-height:44px}
+#mobileMenu{overflow-y:auto;max-height:calc(100dvh - 76px)}
+#mobileMenu a{min-width:0;overflow-wrap:anywhere}
+.tools button,.actions a,.browse,.bio a,#watchVideo{white-space:normal;overflow-wrap:anywhere}
+#watchVideo{max-width:100%;text-align:center}
+#songFilter{min-width:0}
+#clearFilter{white-space:normal;max-width:42%}
+.count,.record,.bio,.slide,main,footer{overflow-wrap:anywhere}
+.slide>*{min-width:0}
+@media(max-width:940px){
+ body>header>div:first-child>nav{gap:12px}
+ body>header>div:first-child>a span{font-size:16px;line-height:1.2}
+ .locale{margin-left:0}
+}
+@media(max-width:767px){
+ .tools:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tools input{grid-column:1/-1}
+ .tools button{min-height:44px;padding-inline:4px}
+ .locale summary{padding:0 8px}
+ #songFilter{font-size:16px}
+}
+@media(max-width:375px){
+ body>header>div:first-child>a span{font-size:14px;letter-spacing:0}
+ body>header>div:first-child{padding-inline:10px}
+ #privacy-nav{gap:10px}
+}
+#cookie-banner button{flex:none;padding-inline:12px}
+#cookie-banner p{min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){
+ a[href^="mailto:"]{font-size:14px}
+ main a.rounded-full[href^="mailto:"]{padding-inline:10px}
+}
+html[lang=de] #privacy-nav + h1{hyphens:auto;overflow-wrap:anywhere;font-size:clamp(22px,6.6vw,30px)}
