@@ -8,13 +8,13 @@
 
   <!-- SEO base -->
   <meta name="description" content="Thomas Creator Music – Independent artist blending emotional depth, sound design and soul-driven storytelling. Discover the music.">
-  <meta name="keywords" content="Thomas Creator Music, independent artist, new music 2025, Spotify, soul, powerful music, emotional songs">
+  <meta name="keywords" content="Thomas Creator Music, independent artist, new music, Spotify, soul, powerful music, emotional songs">
   <meta name="author" content="Thomas Creator">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Thomas Creator Music">
   <meta property="og:description" content="Discover the latest releases by Thomas Creator. Soulful, cinematic, impactful.">
-  <meta property="og:image" content="https://thomascreatormusic.com/assets/covers/Cover_Single_Rancor.png">
+  <meta property="og:image" content="https://thomascreatormusic.com/assets/covers/Cover_Free_Your_Mind.png">
   <meta property="og:url" content="https://thomascreatormusic.com">
   <meta property="og:type" content="website">
 
@@ -22,22 +22,24 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Thomas Creator Music">
   <meta name="twitter:description" content="New music with soul and meaning. Listen now.">
-  <meta name="twitter:image" content="https://thomascreatormusic.com/assets/covers/There_s_No_Turning_Back.png">
+  <meta name="twitter:image" content="https://thomascreatormusic.com/assets/covers/Cover_Free_Your_Mind.png">
   
   <script src="https://cdn.tailwindcss.com"></script>
   
+  <link rel="stylesheet" href="/releases.css">
+  <script defer src="/releases.js"></script>
 </head>
 <body class="bg-black text-white font-sans">
   <!-- HEADER con menu -->
   <header class="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur">
     <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2">
+      <a href="/" aria-current="page" class="flex items-center gap-2">
         <span class="text-lg md:text-xl font-semibold tracking-wide">Thomas Creator Music</span>
       </a>
 
       <!-- Desktop nav -->
       <nav class="hidden md:flex items-center gap-6 text-sm">
-        <a href="/" class="hover:text-white/80">Home</a>
+        <a href="/" aria-current="page" class="hover:text-white/80">Home</a>
         <a href="/media.html" class="hover:text-white/80">Media</a>
         <a href="/music.html" class="hover:text-white/80">Music</a>
         <a href="/bio.html" class="hover:text-white/80">Bio</a>
@@ -54,7 +56,7 @@
     <!-- Mobile menu -->
     <div id="mobileMenu" class="md:hidden hidden border-t border-white/10">
       <nav class="mx-auto max-w-6xl px-4 py-3 grid gap-3 text-base">
-        <a href="/" class="hover:text-white/80">Home</a>
+        <a href="/" aria-current="page" class="hover:text-white/80">Home</a>
         <a href="/media.html" class="hover:text-white/80">Media</a>
         <a href="/music.html" class="hover:text-white/80">Music</a>
         <a href="/bio.html" class="hover:text-white/80">Bio</a>
@@ -63,44 +65,8 @@
     </div>
   </header>
 
-  <!-- HERO + contenuti esistenti -->
-  <div class="min-h-[calc(100vh-140px)] flex flex-col items-center justify-center px-4">
-    <header class="text-center my-8">
-      <h1 class="text-4xl md:text-6xl font-bold text-cyan-400 drop-shadow-lg">Thomas Creator Music</h1>
-      <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">
-        Thomas is an independent creator blending powerful sound design, deep beats and a soul-driven message. His music reflects a constant search for identity and authenticity, channeling emotions into melodies and rhythms.
-      </p>
-      <p class="mt-2 max-w-2xl mx-auto text-lg text-gray-300">
-        Each release is a chapter of a personal journey, crafted to inspire, shake and awaken.
-      </p>
-    </header>
-
-    <nav class="flex flex-wrap justify-center gap-4 mt-6">
-      <a href="https://open.spotify.com/intl-it/artist/2J8cSIVTLYnVUGDIn5WCGm" class="bg-cyan-400 text-black px-6 py-2 rounded-full font-semibold hover:bg-cyan-300" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://music.apple.com/it/artist/thomas/1712314002" class="bg-cyan-400 text-black px-6 py-2 rounded-full font-semibold hover:bg-cyan-300" target="_blank" rel="noopener">Apple Music</a>
-      <a href="https://www.instagram.com/thomascreatormusic/" class="bg-cyan-400 text-black px-6 py-2 rounded-full font-semibold hover:bg-cyan-300" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@ThomasCreatorMusic" class="bg-cyan-400 text-black px-6 py-2 rounded-full font-semibold hover:bg-cyan-300" target="_blank" rel="noopener">YouTube</a>
-    </nav>
-
-    <section class="mt-12 text-center">
-      <h2 class="text-2xl font-bold text-cyan-400">Latest Release</h2>
-      <div class="mt-4">
-        <a href="https://distrokid.com/hyperfollow/thomas421/free-your-mind?ref=release" target="_blank" rel="noopener">
-          <img src="https://thomascreatormusic.com/assets/covers/Cover_Free_Your_Mind.png" alt="Lies - Latest Single Cover" class="mx-auto w-48 h-48 object-cover rounded-lg shadow-lg hover:opacity-90 transition-opacity duration-200">
-        </a>
-        <p class="mt-4 text-gray-200 text-lg">Available Now<span class="font-bold">"Free Your Mind"</span>.</p>
-      </div>
-    </section>
-  </div>
-
-  <footer class="mt-12 w-full text-center text-sm text-gray-400 border-t border-gray-700 py-4">
-    &copy; <span id="year"></span> Thomas Creator Music. All rights reserved.
-    <br>
-    <a href="privacy.html" class="text-cyan-400 underline hover:text-cyan-300 mt-2 inline-block">Privacy Policy</a>
-  </footer>
-
   <!-- Cookie Consent Banner -->
-  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white text-sm p-4 flex flex-col md:flex-row items-center justify-between z-50">
+  <div id="cookie-banner" class="bg-gray-800 text-white text-sm p-4 flex flex-col md:flex-row items-center justify-between">
     <p class="mb-2 md:mb-0">
       This website uses cookies to improve your experience. By continuing, you accept the use of cookies.
     </p>
@@ -108,6 +74,75 @@
       Accept
     </button>
   </div>
+
+  <main class="stage">
+    <div class="haze" aria-hidden="true"></div>
+    <div class="wrap">
+      <div aria-live="polite">
+        <section class="slide" >
+          <div>
+            <div class="eyebrow">Latest release</div>
+            <h1>Free Your Mind</h1>
+            <p>Roll the windows down and let the last days of summer stretch a little longer.</p>
+            <div class="actions"><a href="https://www.youtube.com/watch?v=8L7ozlnRPLc" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Free Your Mind">YouTube</a><a href="https://open.spotify.com/track/0ytoh1oyqfVSG8R6O4rZtM" target="_blank" rel="noopener noreferrer" aria-label="Spotify — Free Your Mind">Spotify</a><a href="https://music.apple.com/it/album/free-your-mind/6801909010?i=6801909011" target="_blank" rel="noopener noreferrer" aria-label="Apple Music — Free Your Mind">Apple Music</a></div>
+          </div>
+          <a class="art" href="https://www.youtube.com/watch?v=8L7ozlnRPLc" target="_blank" rel="noopener noreferrer" aria-label="Watch Free Your Mind on YouTube"><img src="/assets/covers/Cover_Free_Your_Mind.png" alt="Free Your Mind cover" width="600" height="600" loading="eager"></a>
+        </section>
+        <section class="slide" hidden>
+          <div>
+            <div class="eyebrow">Featured single</div>
+            <h1>Master Of My Soul</h1>
+            <p>Who gets to decide the person you become? This is my answer.</p>
+            <div class="actions"><a href="https://www.youtube.com/watch?v=fC_1SFBwooA" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Master Of My Soul">YouTube</a><a href="https://open.spotify.com/track/4W2CO3IoJ5RNOlkXzb9UVi" target="_blank" rel="noopener noreferrer" aria-label="Spotify — Master Of My Soul">Spotify</a><a href="https://music.apple.com/it/album/master-of-my-soul/6781466724?i=6781466725" target="_blank" rel="noopener noreferrer" aria-label="Apple Music — Master Of My Soul">Apple Music</a></div>
+          </div>
+          <a class="art" href="https://www.youtube.com/watch?v=fC_1SFBwooA" target="_blank" rel="noopener noreferrer" aria-label="Watch Master Of My Soul on YouTube"><img src="/assets/covers/Cover_Master_of_My_Soul.png" alt="Master Of My Soul cover" width="600" height="600" loading="eager"></a>
+        </section>
+        <section class="slide" hidden>
+          <div>
+            <div class="eyebrow">Featured single</div>
+            <h1>Stupid</h1>
+            <p>A rush of fast, loud rock for the moment you spot your own mistake.</p>
+            <div class="actions"><a href="https://www.youtube.com/watch?v=e50h40cMu58" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Stupid">YouTube</a><a href="https://open.spotify.com/track/1NCHASAGAYAVQUhLRiwCWa" target="_blank" rel="noopener noreferrer" aria-label="Spotify — Stupid">Spotify</a><a href="https://music.apple.com/it/album/stupid/1896068154?i=6765773868" target="_blank" rel="noopener noreferrer" aria-label="Apple Music — Stupid">Apple Music</a></div>
+          </div>
+          <a class="art" href="https://www.youtube.com/watch?v=e50h40cMu58" target="_blank" rel="noopener noreferrer" aria-label="Watch Stupid on YouTube"><img src="/assets/covers/Stupid_Cover.png" alt="Stupid cover" width="600" height="600" loading="eager"></a>
+        </section>
+        <section class="slide" hidden>
+          <div>
+            <div class="eyebrow">Featured single</div>
+            <h1>Lies</h1>
+            <p>How long can you hold on to a story once you know it isn’t true?</p>
+            <div class="actions"><a href="https://www.youtube.com/watch?v=4yzGeDxaIDM" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Lies">YouTube</a><a href="https://open.spotify.com/track/3ge9jZitw2rKoNRuxCqThG" target="_blank" rel="noopener noreferrer" aria-label="Spotify — Lies">Spotify</a><a href="https://music.apple.com/it/album/lies/1887497421?i=1887497422" target="_blank" rel="noopener noreferrer" aria-label="Apple Music — Lies">Apple Music</a></div>
+          </div>
+          <a class="art" href="https://www.youtube.com/watch?v=4yzGeDxaIDM" target="_blank" rel="noopener noreferrer" aria-label="Watch Lies on YouTube"><img src="/assets/covers/Cover_single_Lies.png" alt="Lies cover" width="600" height="600" loading="lazy"></a>
+        </section>
+        <section class="slide" hidden>
+          <div>
+            <div class="eyebrow">Featured single</div>
+            <h1>Live Your Life (Live)</h1>
+            <p>A deep voice and a simple invitation to live on your own terms.</p>
+            <div class="actions"><a href="https://www.youtube.com/watch?v=Z5lPYhr9oOk" target="_blank" rel="noopener noreferrer" aria-label="YouTube — Live Your Life (Live)">YouTube</a><a href="https://open.spotify.com/track/2BJ5ZOgfzisTrvsEvu8tA4" target="_blank" rel="noopener noreferrer" aria-label="Spotify — Live Your Life (Live)">Spotify</a><a href="https://music.apple.com/it/album/live-your-life-live/1877455310?i=1877455311" target="_blank" rel="noopener noreferrer" aria-label="Apple Music — Live Your Life (Live)">Apple Music</a></div>
+          </div>
+          <a class="art" href="https://www.youtube.com/watch?v=Z5lPYhr9oOk" target="_blank" rel="noopener noreferrer" aria-label="Watch Live Your Life (Live) on YouTube"><img src="/assets/covers/Cover_Live_Your_Life.png" alt="Live Your Life (Live) cover" width="600" height="600" loading="lazy"></a>
+        </section>
+      </div>
+      <div class="controls" hidden>
+        <button id="prev" aria-label="Previous release">←</button>
+        <button class="thumb" aria-label="Show Free Your Mind"><img src="/assets/covers/Cover_Free_Your_Mind.png" alt=""></button><button class="thumb" aria-label="Show Master Of My Soul"><img src="/assets/covers/Cover_Master_of_My_Soul.png" alt=""></button><button class="thumb" aria-label="Show Stupid"><img src="/assets/covers/Stupid_Cover.png" alt=""></button><button class="thumb" aria-label="Show Lies"><img src="/assets/covers/Cover_single_Lies.png" alt=""></button><button class="thumb" aria-label="Show Live Your Life (Live)"><img src="/assets/covers/Cover_Live_Your_Life.png" alt=""></button>
+        <button id="next" aria-label="Next release">→</button>
+        <a class="browse" href="/music.html">Explore all music →</a>
+      </div>
+      <div class="bio">
+        <p>Independent artist Thomas brings soul, rock and pop together in songs about love, identity and starting over. <a class="browse" href="/bio.html">Read the bio →</a></p>
+        <nav class="profiles" aria-label="Artist profiles"><strong>Follow Thomas</strong><a href="https://open.spotify.com/intl-it/artist/2J8cSIVTLYnVUGDIn5WCGm" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/it/artist/thomas/1712314002" target="_blank" rel="noopener">Apple Music</a><a href="https://www.instagram.com/thomascreatormusic/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@ThomasCreatorMusic" target="_blank" rel="noopener">YouTube</a></nav>
+        <a href="https://distrokid.com/hyperfollow/thomas421/free-your-mind?ref=release" class="text-cyan-300" target="_blank" rel="noopener">Free Your Mind on all platforms ↗</a>
+      </div>
+    </div>
+  </main>
+  <footer class="mt-12 w-full text-center text-sm text-gray-400 border-t border-gray-700 py-4">
+    &copy; <span id="year"></span> Thomas Creator Music. All rights reserved.
+    <br>
+    <a href="privacy.html" class="text-cyan-400 underline hover:text-cyan-300 mt-2 inline-block">Privacy Policy</a>
+  </footer>
 
   <script>
     // Mobile menu
@@ -118,17 +153,14 @@
     // Year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Cookie banner
+    const banner = document.getElementById('cookie-banner');
     function acceptCookies() {
-      document.getElementById('cookie-banner').style.display = 'none';
-      localStorage.setItem('cookiesAccepted', 'true');
+      banner.style.display = 'none';
+      try { localStorage.setItem('cookiesAccepted', 'true'); } catch { /* Session only */ }
     }
-    window.addEventListener('load', () => {
-      if (localStorage.getItem('cookiesAccepted') === 'true') {
-        document.getElementById('cookie-banner').style.display = 'none';
-      }
-    });
-    window.acceptCookies = acceptCookies; // expose for inline onclick
+    try {
+      if (localStorage.getItem('cookiesAccepted') === 'true') banner.style.display = 'none';
+    } catch { /* Storage unavailable */ }
   </script>
 </body>
 </html>
