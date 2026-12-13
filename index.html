@@ -65,6 +65,16 @@
     </div>
   </header>
 
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="bg-gray-800 text-white text-sm p-4 flex flex-col md:flex-row items-center justify-between">
+    <p class="mb-2 md:mb-0">
+      This website uses cookies to improve your experience. By continuing, you accept the use of cookies.
+    </p>
+    <button onclick="acceptCookies()" class="bg-cyan-400 text-black px-4 py-1 rounded hover:bg-cyan-300 font-semibold">
+      Accept
+    </button>
+  </div>
+
   <main class="stage">
     <div class="haze" aria-hidden="true"></div>
     <div class="wrap">
@@ -134,16 +144,6 @@
     <a href="privacy.html" class="text-cyan-400 underline hover:text-cyan-300 mt-2 inline-block">Privacy Policy</a>
   </footer>
 
-  <!-- Cookie Consent Banner -->
-  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 text-white text-sm p-4 flex flex-col md:flex-row items-center justify-between z-50">
-    <p class="mb-2 md:mb-0">
-      This website uses cookies to improve your experience. By continuing, you accept the use of cookies.
-    </p>
-    <button onclick="acceptCookies()" class="bg-cyan-400 text-black px-4 py-1 rounded hover:bg-cyan-300 font-semibold">
-      Accept
-    </button>
-  </div>
-
   <script>
     // Mobile menu
     const t = document.getElementById('mobileToggle');
@@ -153,17 +153,14 @@
     // Year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Cookie banner
+    const banner = document.getElementById('cookie-banner');
     function acceptCookies() {
-      document.getElementById('cookie-banner').style.display = 'none';
-      localStorage.setItem('cookiesAccepted', 'true');
+      banner.style.display = 'none';
+      try { localStorage.setItem('cookiesAccepted', 'true'); } catch { /* Session only */ }
     }
-    window.addEventListener('load', () => {
-      if (localStorage.getItem('cookiesAccepted') === 'true') {
-        document.getElementById('cookie-banner').style.display = 'none';
-      }
-    });
-    window.acceptCookies = acceptCookies; // expose for inline onclick
+    try {
+      if (localStorage.getItem('cookiesAccepted') === 'true') banner.style.display = 'none';
+    } catch { /* Storage unavailable */ }
   </script>
 </body>
 </html>

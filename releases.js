@@ -26,6 +26,26 @@
     document.querySelector('#prev').onclick = () => show(index - 1);
     document.querySelector('#next').onclick = () => show(index + 1);
     document.querySelector('.controls').hidden = false;
+    // Keep vertical scrolling, pinch zoom and ordinary taps native.
+    slides.forEach(slide => {
+      const cover = slide.querySelector('.art');
+      let start;
+      cover.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      cover.addEventListener('touchcancel', () => { start = null; });
+      cover.addEventListener('touchend', event => {
+        const first = start;
+        start = null;
+        if (!first || event.touches.length) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - first.clientX;
+        const dy = end.clientY - first.clientY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+        event.preventDefault();
+        show(index + (dx < 0 ? 1 : -1));
+      }, { passive: false });
+    });
     show(0);
   }
 

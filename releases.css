@@ -69,3 +69,24 @@ body>header a:hover,body>header a[aria-current]{color:var(--ice)}
 .record .actions{margin-top:4px}
 @media(min-width:761px){.catalog .wrap{padding-top:32px}.catalog h1{font-size:64px;margin-bottom:16px}}
 @media(max-width:690px){.record .art{max-width:min(100%,46vh);align-self:center}.record{align-items:center;text-align:center}.record .actions{justify-content:center}.tools input{font-size:16px}}
+
+/* Keep the notice in the page flow, clear of the menu and release links. */
+#cookie-banner{flex-direction:row;gap:12px;padding:8px 16px;justify-content:center}
+#cookie-banner p{margin:0}
+#cookie-banner button,#mobileToggle{min-height:44px;min-width:44px}
+.slide .art{touch-action:pan-y pinch-zoom}
+@media(max-width:767px){
+  #cookie-banner{font-size:13px;line-height:1.35;padding:8px 12px}
+  #mobileMenu nav{gap:0}
+  #mobileMenu a{display:flex;align-items:center;min-height:44px}
+  #mobileMenu{max-height:calc(100dvh - 72px);overflow-y:auto}
+}
+@media(max-height:460px) and (max-width:767px){
+  #mobileMenu nav{grid-template-columns:repeat(3,1fr);gap:4px;padding-block:6px}
+  #mobileMenu a{justify-content:center}
+}
+@media(max-width:410px){
+  .tools:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools input{grid-column:1/-1;min-width:0}
+  .tools button{min-height:44px;padding-inline:4px}
+}
