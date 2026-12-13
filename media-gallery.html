@@ -51,7 +51,8 @@
     <section class="pt-10 pb-6 space-y-2">
       <a href="/media.html" class="text-sm text-gray-400 hover:text-white/80">← Back to Media</a>
       <h1 id="songTitle" class="text-3xl md:text-4xl font-semibold text-cyan-400">Gallery</h1>
-      <p id="galleryDescription" class="text-gray-300">All images and videos used to create the media of the selected song.</p>
+      <p id="galleryDescription" class="text-gray-300">Video stills and clips</p>
+      <a id="watchVideo" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-cyan-400 px-5 py-3 font-semibold text-black hover:bg-cyan-300">Watch on YouTube ↗</a>
     </section>
 
     <section class="space-y-6">
@@ -91,8 +92,24 @@
 
     // Database gallerie
     const galleries = {
+      "something_in_the_silence": {
+        title: "Something In The Silence",
+        youtube: "HrgSenRLOgo", cover: true, images: ["/Media/Cover_Something_In_The_Silence.png"] },
+      "lies": {
+        title: "Lies",
+        youtube: "4yzGeDxaIDM", cover: true, images: ["/assets/covers/Cover_single_Lies.png"] },
+      "stupid": {
+        title: "Stupid",
+        youtube: "e50h40cMu58", cover: true, images: ["/assets/covers/Stupid_Cover.png"] },
+      "master_of_my_soul": {
+        title: "Master Of My Soul",
+        youtube: "fC_1SFBwooA", cover: true, images: ["/assets/covers/Cover_Master_of_My_Soul.png"] },
+      "free_your_mind": {
+        title: "Free Your Mind",
+        youtube: "8L7ozlnRPLc", cover: true, images: ["/assets/covers/Cover_Free_Your_Mind.png"] },
       "There_s_No_Turning_Back": {
         title: "There's No Turning Back",
+        youtube: "ldsQJ52dJa0",
         images: ["/Media/There's_No_Turning_Back_01.png",
                  "/Media/There's_No_Turning_Back_02.png",
                  "/Media/There's_No_Turning_Back_03.png",
@@ -105,6 +122,7 @@
       },
       "believe_me": {
         title: "Believe Me",
+        youtube: "gQ-QA_6zogM",
         images: ["/Media/believe Me_01.jpg","/Media/believe Me_02.jpg",
                 "/Media/believe Me_03.jpg","/Media/believe Me_04.jpg",
                 "/Media/believe Me_05.jpg","/Media/believe Me_06.jpg",
@@ -116,6 +134,7 @@
       },
       "my_light": {
         title: "My Light",
+        youtube: "X9wx41X7UhE",
         images: ["/Media/My_Light_01.png","/Media/My_Light_03.png",
                 "/Media/My_Light_04.png","/Media/My_Light_05.png",
                 "/Media/My_Light_06.png","/Media/My_Light_07.png",
@@ -124,6 +143,7 @@
       },
       "sun_and_see": {
         title: "Sun and Sea",
+        youtube: "cWbOCGCTrE8",
         images: ["/Media/Sun_and_Sea_ 01.png","/Media/Sun_and_Sea_ 02.png",
                 "/Media/Sun_and_Sea_ 03.png","/Media/Sun_and_Sea_ 04.png",
                 "/Media/Sun_and_Sea_ 05.png","/Media/Sun_and_Sea_ 06.png",
@@ -134,6 +154,7 @@
       },
       "after_the_storm": {
         title: "After the Storm",
+        youtube: "Ppb9YEf1WwM",
         images: ["/Media/After _The_Storm_02.png","/Media/After _The_Storm_03.png",
                 "/Media/After _The_Storm_06.png","/Media/After _The_Storm_08.png",
                 "/Media/After _The_Storm_09.png","/Media/After _The_Storm_10.png",
@@ -143,6 +164,7 @@
       },
       "the_wrong_war": {
         title: "The Wrong War",
+        youtube: "4gSN4L9c_2M",
         images: ["/Media/The_Wrong_War_01.png","/Media/The_Wrong_War_02.png",
                 "/Media/The_Wrong_War_03.png","/Media/The_Wrong_War_04.png",
                 "/Media/The_Wrong_War_05.png","/Media/The_Wrong_War_06.png",
@@ -152,6 +174,7 @@
       },              
       "a_life_to_live": {
         title: "A Life to Live",
+        youtube: "nxNbWB8UjcE",
         images: ["/media/A Life to Live (1).png","/media/A Life to Live (2).png",
                 "/media/A Life to Live (3).png","/media/A Life to Live (4).png",
                 "/media/A Life to Live (5).png","/media/A Life to Live (6).png",
@@ -161,6 +184,7 @@
       },
       "waves_and_roads": {
         title: "Waves and Roads",
+        youtube: "zs967IvEyQo",
          media: ["/Media/Waves and Roads(1).mp4",
                  "/Media/Waves and Roads(2).mp4",
                  "/Media/Waves and Roads(3).mp4",
@@ -175,6 +199,7 @@
       },
       "great_little_woman": {
         title: "Great Little Woman",
+        youtube: "ZbfKk2tFTs8",
         images: ["/media/Great Little Woman_01.png","/media/Great Little Woman_02.png",
                  "/media/Great Little Woman_03.png","/media/Great Little Woman_04.png",
                  "/media/Great Little Woman_05.png","/media/Great Little Woman_06.png",
@@ -184,6 +209,7 @@
       },
       "never_enough": {
         title: "Never Enough",
+        youtube: "5Azv8H6UDL0",
         images: ["/media/Never Enough (1).png","/media/Never Enough (2).png",
                  "/media/Never Enough (3).png","/media/Never Enough (4).png",
                  "/media/Never Enough (5).png","/media/Never Enough (6).png",
@@ -193,6 +219,7 @@
       },
       "gravity_lies": {
         title: "Gravity Lies",
+        youtube: "D2Dsj42EHS8",
         images: ["/media/image_Gravity_Lies (1).png","/media/image_Gravity_Lies (2).png",
                  "/media/image_Gravity_Lies (3).png","/media/image_Gravity_Lies (4).png",
                  "/media/image_Gravity_Lies (5).png","/media/image_Gravity_Lies (6).png",
@@ -202,10 +229,12 @@
       },
       "sensation_of_being": {
         title: "Sensation of Being",
+        youtube: "wz91TMSxF3g",
         images: ["/media/Trailer presentazione youtube(3).mp4"]
       },
       "heavy_heart": {
         title: "Heavy Heart",
+        youtube: "wRRyP5VNYDw",
         images: ["/media/(1)Heavy_Heart.jpg","/media/(2)Heavy_Heart.jpg",
                  "/media/(3)Heavy_Heart.jpg","/media/(4)Heavy_Heart.jpg",
                  "/media/(5)Heavy_Heart.jpg","/media/(6)Heavy_Heart.jpg",
@@ -217,6 +246,7 @@
       },
       "lost_in_time": {
         title: "Lost in Time",
+        youtube: "Hvch2Dvi718",
         images: ["/media/Lost in Time (1).jpg","/media/Lost in Time (2).jpg",
                  "/media/Lost in Time (3).jpg","/media/Lost in Time (4).jpg",
                  "/media/Lost in Time (5).jpg","/media/Lost in Time (6).jpg",
@@ -228,6 +258,7 @@
       },
       "my_promise": {
         title: "My Promise",
+        youtube: "8qgij_0zLsU",
         images: ["/media/My Promise (1).jpg","/media/My Promise (2).jpg",
                 "/media/My Promise (3).jpg","/media/My Promise (4).jpg",
                 "/media/My Promise (5).jpg","/media/My Promise (6).jpg",
@@ -239,6 +270,7 @@
       },
       "face_the_darkness": {
         title: "Face The Darkness",
+        youtube: "vT-kVHHu4Cw",
         images: ["/media/01_Face The Darkness.png","/media/02_Face The Darkness.png",
                 "/media/03_Face The Darkness.png","/media/04_Face The Darkness.png",
                 "/media/05_Face The Darkness.png","/media/06_Face The Darkness.png",
@@ -248,10 +280,12 @@
       },
       "runner": {
         title: "Runner",
+        youtube: "-TIVqxCW7Fk",
         images: ["/media/Runner_clip.mp4"]
       },
       "the_song_of_the_soul": {
         title: "The Song of the Soul",
+        youtube: "t2D_Dc20BIE",
         images: ["/media/The_Song_Of_The_Soul_Image (1).jpg","/media/The_Song_Of_The_Soul_Image (2).jpg",
                  "/media/The_Song_Of_The_Soul_Image (3).jpg","/media/The_Song_Of_The_Soul_Image (4).jpg",
                  "/media/The_Song_Of_The_Soul_Image (5).jpg","/media/The_Song_Of_The_Soul_Image (6).jpg",
@@ -262,7 +296,8 @@
                  "/media/The_Song_Of_The_Soul_Image (15).jpg","/media/The_Song_Of_The_Soul_Image (16).jpg"]
       },
       "sinners_prayer": {
-        title: "Sinner’s Prayer",
+        title: "Sinner's Prayer",
+        youtube: "Q3MF1b3_jYc",
         images: ["/media/Sinner's_Prayer_image (1).jpg","/media/Sinner's_Prayer_image (2).jpg",
                  "/media/Sinner's_Prayer_image (3).jpg","/media/Sinner's_Prayer_image (4).jpg",
                  "/media/Sinner's_Prayer_image (5).jpg","/media/Sinner's_Prayer_image (6).jpg",
@@ -272,16 +307,32 @@
                  "/media/Sinner's_Prayer_image (13).jpg","/media/Sinner's_Prayer_image (14).jpg",
                  "/media/Sinner's_Prayer_image (15).jpg","/media/Sinner's_Prayer_image (16).jpg"]
       },
-      "no_good_for_me": {"title": "No Good for Me", "cover": true, "images": ["/assets/covers/No_Good_for_Me_Album_Cover.jpg"]},
-      "respect_the_fire": {"title": "Respect The Fire", "cover": true, "images": ["/assets/covers/Respect_the_Fire_Album_Cover.jpg"]},
-      "rancor": {"title": "Rancor", "cover": true, "images": ["/assets/covers/Cover_Single_Rancor.png"]},
-      "cristin": {"title": "Cristin", "cover": true, "images": ["/assets/covers/Cover_single_Cristin.png"]},
-      "live_your_life": {"title": "Live Your Life", "cover": true, "images": ["/assets/covers/Cover_Live_Your_Life.png"]}
+      "no_good_for_me": {
+        title: "No Good for Me",
+        youtube: "bOW7PqygWD0", "cover": true, "images": ["/assets/covers/No_Good_for_Me_Album_Cover.jpg"]},
+      "respect_the_fire": {
+        title: "Respect the Fire",
+        youtube: "pROy-KIPoDk", "cover": true, "images": ["/assets/covers/Respect_the_Fire_Album_Cover.jpg"]},
+      "rancor": {
+        title: "Rancor",
+        youtube: "qS4_Cow2KcE", "cover": true, "images": ["/assets/covers/Cover_Single_Rancor.png"]},
+      "cristin": {
+        title: "Cristin",
+        youtube: "LSgEpBUlQo0", "cover": true, "images": ["/assets/covers/Cover_single_Cristin.png"]},
+      "live_your_life": {
+        title: "Live Your Life (Live)",
+        youtube: "Z5lPYhr9oOk", "cover": true, "images": ["/assets/covers/Cover_Live_Your_Life.png"]}
     };
-     // Load gallery
-       const song = Object.hasOwn(galleries, track) && galleries[track];
-     if (song) {
-      songTitle.textContent = `Gallery – ${song.title}`;
+    // Load gallery
+    const song = Object.hasOwn(galleries, track) && galleries[track];
+    if (song) {
+      songTitle.textContent = song.title;
+      document.title = song.title + ' – Media | Thomas Creator Music';
+      const watch = document.getElementById('watchVideo');
+      watch.href = 'https://www.youtube.com/watch?v=' + song.youtube;
+      watch.setAttribute('aria-label', 'Watch ' + song.title + ' on YouTube (new tab)');
+      watch.hidden = false;
+      watch.classList.add('inline-block');
 
         if (song.cover) {
           document.getElementById('galleryDescription').textContent = 'Official cover art';
@@ -324,6 +375,7 @@
       });
 
     } else {
+      document.getElementById('galleryDescription').hidden = true;
       emptyState.classList.remove('hidden');
     }
 
