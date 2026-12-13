@@ -51,15 +51,15 @@
     <section class="pt-10 pb-6 space-y-2">
       <a href="/media.html" class="text-sm text-gray-400 hover:text-white/80">← Back to Media</a>
       <h1 id="songTitle" class="text-3xl md:text-4xl font-semibold text-cyan-400">Gallery</h1>
-      <p class="text-gray-300">All images and videos used to create the media of the selected song.</p>
+      <p id="galleryDescription" class="text-gray-300">All images and videos used to create the media of the selected song.</p>
     </section>
 
     <section class="space-y-6">
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
       <div id="galleryEmpty" class="hidden rounded-2xl border border-white/10 bg-white/5 p-6 text-gray-200">
-      <h2 class="text-xl font-semibold text-white">Nessun contenuto caricato</h2>  
-      <p class="mt-2 text-sm text-gray-300">Aggiungi immagini o video del brano nella cartella corrispondente e aggiorna la pagina.</p>  
+      <h2 class="text-xl font-semibold text-white">Gallery unavailable</h2>  
+      <p class="mt-2 text-sm text-gray-300">Return to Media to browse available songs.</p>  
       </div>
     </section>
 
@@ -83,7 +83,7 @@
 
     // Read track from URL ?track=slug
     const params = new URLSearchParams(window.location.search);
-    const track = params.get('track');
+    const track = (params.get('track') || '').replace(/ +/g, '_');
 
     const songTitle = document.getElementById('songTitle');
     const galleryGrid = document.getElementById('galleryGrid');
@@ -123,7 +123,7 @@
                 "/Media/My_Light_10.png","/Media/My_Light_11.png"]
       },
       "sun_and_see": {
-        title: "Sun and See",
+        title: "Sun and Sea",
         images: ["/Media/Sun_and_Sea_ 01.png","/Media/Sun_and_Sea_ 02.png",
                 "/Media/Sun_and_Sea_ 03.png","/Media/Sun_and_Sea_ 04.png",
                 "/Media/Sun_and_Sea_ 05.png","/Media/Sun_and_Sea_ 06.png",
@@ -272,28 +272,21 @@
                  "/media/Sinner's_Prayer_image (13).jpg","/media/Sinner's_Prayer_image (14).jpg",
                  "/media/Sinner's_Prayer_image (15).jpg","/media/Sinner's_Prayer_image (16).jpg"]
       },
-      "no_good_for_me": {
-        title: "No Good for Me",
-        images: ["/media/No Good for Me/live-01.jpg"]
-      },
-      "respect_the_fire": {
-        title: "Respect The Fire",
-        images: ["/media/Respect The Fire/live-01.jpg"]
-      },
-      "rancor": {
-        title: "Rancor",
-        images: ["/media/Rancor/live-01.png"]
-      },
-      "cristin": {
-        title: "Cristin",
-        images: ["/media/Cristin/live-01.png"]  
-      }
+      "no_good_for_me": {"title": "No Good for Me", "cover": true, "images": ["/assets/covers/No_Good_for_Me_Album_Cover.jpg"]},
+      "respect_the_fire": {"title": "Respect The Fire", "cover": true, "images": ["/assets/covers/Respect_the_Fire_Album_Cover.jpg"]},
+      "rancor": {"title": "Rancor", "cover": true, "images": ["/assets/covers/Cover_Single_Rancor.png"]},
+      "cristin": {"title": "Cristin", "cover": true, "images": ["/assets/covers/Cover_single_Cristin.png"]},
+      "live_your_life": {"title": "Live Your Life", "cover": true, "images": ["/assets/covers/Cover_Live_Your_Life.png"]}
     };
      // Load gallery
-       const song = galleries[track];
+       const song = Object.hasOwn(galleries, track) && galleries[track];
      if (song) {
       songTitle.textContent = `Gallery – ${song.title}`;
 
+        if (song.cover) {
+          document.getElementById('galleryDescription').textContent = 'Official cover art';
+          galleryGrid.className = 'mx-auto max-w-2xl';
+        }
         const mediaItems = song.media || song.images || song.videos || song.video || []; 
         mediaItems.forEach((src, index) => {
         const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
@@ -313,15 +306,16 @@
         } else {
           const img = document.createElement('img');
           img.src = src;
-          img.alt = `${song.title} – Frame ${index + 1}`;
+          img.alt = song.cover ? song.title + " — Cover art" : `${song.title} – Frame ${index + 1}`;
           img.loading = 'lazy';
-          img.className = 'w-full h-85 object-cover';
+          img.className = song.cover ? 'w-full h-auto' : 'w-full h-85 object-cover';
           figure.appendChild(img);
         }
 
         const caption = document.createElement('figcaption');
         caption.className = 'p-4 text-sm text-gray-200 flex items-center justify-between';
-        caption.innerHTML = `<span>${isVideo ? 'Video' : 'Frame'} ${index + 1}</span><span class="text-gray-400">${song.title}</span>`;
+        if (song.cover) caption.textContent = song.title;
+        else caption.innerHTML = `<span>${isVideo ? 'Video' : 'Frame'} ${index + 1}</span><span class="text-gray-400">${song.title}</span>`;
 
         
         article.appendChild(figure);
