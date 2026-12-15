@@ -90,3 +90,8 @@ body>header a:hover,body>header a[aria-current]{color:var(--ice)}
   .tools input{grid-column:1/-1;min-width:0}
   .tools button{min-height:44px;padding-inline:4px}
 }
+
+@media(max-width:540px){
+  .controls{gap:clamp(4px,1.5vw,8px)}
+  .controls .thumb{width:clamp(24px,calc(13vw - 15px),46px)}
+}
