@@ -115,16 +115,35 @@
         ] },
       "lies": {
         title: "Lies",
-        youtube: "4yzGeDxaIDM", cover: true, images: ["/assets/covers/Cover_single_Lies.png"] },
+        youtube: "4yzGeDxaIDM", poster: "/assets/covers/Cover_single_Lies.png", videos: [
+          "/Media/Lies_Clip.mp4"
+        ] },
       "stupid": {
         title: "Stupid",
-        youtube: "e50h40cMu58", cover: true, images: ["/assets/covers/Stupid_Cover.png"] },
+        youtube: "e50h40cMu58", poster: "/assets/covers/Stupid_Cover.png", videos: [
+          "/Media/Stupid_Clip.mp4"
+        ] },
       "master_of_my_soul": {
         title: "Master Of My Soul",
-        youtube: "fC_1SFBwooA", cover: true, images: ["/assets/covers/Cover_Master_of_My_Soul.png"] },
+        youtube: "fC_1SFBwooA", images: [
+          "/Media/Master Of My Soul_img (1).png",
+          "/Media/Master Of My Soul_img (2).png",
+          "/Media/Master Of My Soul_img (3).png",
+          "/Media/Master Of My Soul_img (4).png",
+          "/Media/Master Of My Soul_img (5).png",
+          "/Media/Master Of My Soul_img (6).png",
+          "/Media/Master Of My Soul_img (7).png",
+          "/Media/Master Of My Soul_img (8).png",
+          "/Media/Master Of My Soul_img (9).png",
+          "/Media/Master Of My Soul_img (10).png",
+          "/Media/Master Of My Soul_img (11).png",
+          "/Media/Master Of My Soul_img (12).png"
+        ] },
       "free_your_mind": {
         title: "Free Your Mind",
-        youtube: "8L7ozlnRPLc", cover: true, images: ["/assets/covers/Cover_Free_Your_Mind.png"] },
+        youtube: "8L7ozlnRPLc", poster: "/assets/covers/Cover_Free_Your_Mind.png", videos: [
+          "/Media/Free Your Mind_Clip.mp4"
+        ] },
       "There_s_No_Turning_Back": {
         title: "There's No Turning Back",
         youtube: "ldsQJ52dJa0",
@@ -383,10 +402,24 @@
         ]},
       "cristin": {
         title: "Cristin",
-        youtube: "LSgEpBUlQo0", "cover": true, "images": ["/assets/covers/Cover_single_Cristin.png"]},
+        youtube: "LSgEpBUlQo0", images: [
+          "/Media/Cristin_img (1).png",
+          "/Media/Cristin_img (2).png",
+          "/Media/Cristin_img (3).png",
+          "/Media/Cristin_img (4).png",
+          "/Media/Cristin_img (5).png",
+          "/Media/Cristin_img (6).png",
+          "/Media/Cristin_img (7).png",
+          "/Media/Cristin_img (8).png",
+          "/Media/Cristin_img (9).png",
+          "/Media/Cristin_img (10).png",
+          "/Media/Cristin_img (11).png"
+        ]},
       "live_your_life": {
         title: "Live Your Life (Live)",
-        youtube: "Z5lPYhr9oOk", "cover": true, "images": ["/assets/covers/Cover_Live_Your_Life.png"]}
+        youtube: "Z5lPYhr9oOk", poster: "/assets/covers/Cover_Live_Your_Life.png", videos: [
+          "/Media/Live Your Life_Clip_.mp4"
+        ]}
     };
     // Load gallery
     const song = Object.hasOwn(galleries, track) && galleries[track];
@@ -413,6 +446,7 @@
           document.getElementById('galleryDescription').textContent = 'Official cover art';
           galleryGrid.className = 'mx-auto max-w-2xl';
         }
+        if (song.poster) galleryGrid.className = 'mx-auto max-w-2xl';
         const mediaItems = song.media || song.images || song.videos || song.video || []; 
         mediaItems.forEach((src, index) => {
         const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
@@ -425,7 +459,10 @@
         if (isVideo) {
           const video = document.createElement('video');
           video.src = src;
-          video.className = 'w-full h-85 object-cover bg-black';
+          video.className = 'block w-full h-auto object-contain bg-black';
+          video.style.maxHeight = '75vh';
+          video.playsInline = true;
+          if (song.poster) video.poster = song.poster;
           video.controls = true;
           video.preload = 'metadata';
           figure.appendChild(video);
