@@ -52,6 +52,7 @@
       <a href="/media.html" class="text-sm text-gray-400 hover:text-white/80">← Back to Media</a>
       <h1 id="songTitle" class="text-3xl md:text-4xl font-semibold text-cyan-400">Gallery</h1>
       <p id="galleryDescription" class="text-gray-300">Video stills and clips</p>
+      <span id="listenLabel" hidden>Listen now ↗</span>
       <a id="watchVideo" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-cyan-400 px-5 py-3 font-semibold text-black hover:bg-cyan-300">Watch on YouTube ↗</a>
     </section>
 
@@ -92,9 +93,25 @@
 
     // Database gallerie
     const galleries = {
+      "remember_who_you_are": {
+        title: "Remember Who You Are", listen: "https://distrokid.com/hyperfollow/thomas421/remember-who-you-are?ref=release", cover: true, images: ["/assets/covers/Remember_Who_You_Are.webp"]
+      },
       "something_in_the_silence": {
         title: "Something In The Silence",
-        youtube: "HrgSenRLOgo", cover: true, images: ["/Media/Cover_Something_In_The_Silence.png"] },
+        youtube: "HrgSenRLOgo", images: [
+          "/Media/Something_In_The_Silence_01.png",
+          "/Media/Something_In_The_Silence_02.png",
+          "/Media/Something_In_The_Silence_03.png",
+          "/Media/Something_In_The_Silence_04.png",
+          "/Media/Something_In_The_Silence_05.png",
+          "/Media/Something_In_The_Silence_06.png",
+          "/Media/Something_In_The_Silence_07.png",
+          "/Media/Something_In_The_Silence_08.png",
+          "/Media/Something_In_The_Silence_09.png",
+          "/Media/Something_In_The_Silence_10.png",
+          "/Media/Something_In_The_Silence_11.png",
+          "/Media/Something_In_The_Silence_12.png"
+        ] },
       "lies": {
         title: "Lies",
         youtube: "4yzGeDxaIDM", cover: true, images: ["/assets/covers/Cover_single_Lies.png"] },
@@ -309,13 +326,60 @@
       },
       "no_good_for_me": {
         title: "No Good for Me",
-        youtube: "bOW7PqygWD0", "cover": true, "images": ["/assets/covers/No_Good_for_Me_Album_Cover.jpg"]},
+        youtube: "bOW7PqygWD0", images: [
+          "/Media/No Good For Me_img (1).jpg",
+          "/Media/No Good For Me_img (2).jpg",
+          "/Media/No Good For Me_img (3).jpg",
+          "/Media/No Good For Me_img (4).jpg",
+          "/Media/No Good For Me_img (5).jpg",
+          "/Media/No Good For Me_img (6).jpg",
+          "/Media/No Good For Me_img (7).jpg",
+          "/Media/No Good For Me_img (8).jpg",
+          "/Media/No Good For Me_img (9).jpg",
+          "/Media/No Good For Me_img (10).jpg",
+          "/Media/No Good For Me_img (11).jpg",
+          "/Media/No Good For Me_img (12).jpg",
+          "/Media/No Good For Me_img (13).jpg",
+          "/Media/No Good For Me_img (14).jpg",
+          "/Media/No Good For Me_img (15).jpg",
+          "/Media/No Good For Me_img (16).jpg"
+        ]},
       "respect_the_fire": {
         title: "Respect the Fire",
-        youtube: "pROy-KIPoDk", "cover": true, "images": ["/assets/covers/Respect_the_Fire_Album_Cover.jpg"]},
+        youtube: "pROy-KIPoDk", images: [
+          "/Media/Respect The Fire_img (1).jpg",
+          "/Media/Respect The Fire_img (2).jpg",
+          "/Media/Respect The Fire_img (3).jpg",
+          "/Media/Respect The Fire_img (4).jpg",
+          "/Media/Respect The Fire_img (5).jpg",
+          "/Media/Respect The Fire_img (6).jpg",
+          "/Media/Respect The Fire_img (7).jpg",
+          "/Media/Respect The Fire_img (8).jpg",
+          "/Media/Respect The Fire_img (9).jpg",
+          "/Media/Respect The Fire_img (10).jpg",
+          "/Media/Respect The Fire_img (11).jpg",
+          "/Media/Respect The Fire_img (12).jpg",
+          "/Media/Respect The Fire_img (13).jpg",
+          "/Media/Respect The Fire_img (14).jpg",
+          "/Media/Respect The Fire_img (15).jpg",
+          "/Media/Respect The Fire_img (16).jpg"
+        ]},
       "rancor": {
         title: "Rancor",
-        youtube: "qS4_Cow2KcE", "cover": true, "images": ["/assets/covers/Cover_Single_Rancor.png"]},
+        youtube: "qS4_Cow2KcE", images: [
+          "/Media/Rancor_img(1).png",
+          "/Media/Rancor_img(2).png",
+          "/Media/Rancor_img(3).png",
+          "/Media/Rancor_img(4).png",
+          "/Media/Rancor_img(5).png",
+          "/Media/Rancor_img(6).png",
+          "/Media/Rancor_img(7).png",
+          "/Media/Rancor_img(8).png",
+          "/Media/Rancor_img(9).png",
+          "/Media/Rancor_img(10).png",
+          "/Media/Rancor_img(11).png",
+          "/Media/Rancor_img(12).png"
+        ]},
       "cristin": {
         title: "Cristin",
         youtube: "LSgEpBUlQo0", "cover": true, "images": ["/assets/covers/Cover_single_Cristin.png"]},
@@ -329,8 +393,13 @@
       songTitle.textContent = song.title;
       document.title = song.title + ' – Media | Thomas Creator Music';
       const watch = document.getElementById('watchVideo');
+      if (song.listen) {
+        watch.href = song.listen;
+        watch.textContent = document.getElementById('listenLabel').textContent;
+      } else {
       watch.href = 'https://www.youtube.com/watch?v=' + song.youtube;
       watch.setAttribute('aria-label', 'Watch ' + song.title + ' on YouTube (new tab)');
+      }
       watch.hidden = false;
       watch.classList.add('inline-block');
 
