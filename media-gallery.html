@@ -54,6 +54,7 @@
       <p id="galleryDescription" class="text-gray-300">Video stills and clips</p>
       <span id="listenLabel" hidden>Listen now ↗</span>
       <a id="watchVideo" hidden target="_blank" rel="noopener noreferrer" class="rounded-full bg-cyan-400 px-5 py-3 font-semibold text-black hover:bg-cyan-300">Watch on YouTube ↗</a>
+      <a hidden id="youtubeMusic" class="rounded-full border border-cyan-400 px-5 py-3 font-semibold text-cyan-300" href="https://music.youtube.com/watch?v=0hUlShROk-Q&amp;list=OLAK5uy_kx02b8iEJPY0KjCfAEU3NKze0QFmtnFj0" target="_blank" rel="noopener noreferrer" aria-label="YouTube Music — Remember Who You Are">YouTube Music</a>
     </section>
 
     <section class="space-y-6">
@@ -395,6 +396,11 @@
       const watch = document.getElementById('watchVideo');
       if (song.listen) {
         watch.href = song.listen;
+        if (track === 'remember_who_you_are') {
+          const music = document.getElementById('youtubeMusic');
+          music.hidden = false;
+          music.classList.add('inline-block');
+        }
         watch.textContent = document.getElementById('listenLabel').textContent;
       } else {
       watch.href = 'https://www.youtube.com/watch?v=' + song.youtube;
